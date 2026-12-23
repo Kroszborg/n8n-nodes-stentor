@@ -1,0 +1,18 @@
+{
+  "node": "n8n-nodes-stentor.stentor",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://stentor.dev/docs/n8n#credentials"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://stentor.dev/docs/n8n"
+      }
+    ]
+  }
+}
