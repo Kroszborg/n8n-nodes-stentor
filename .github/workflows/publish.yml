@@ -3,8 +3,9 @@
 # (checked 2026-12-23).
 #
 # One-time setup on npmjs.com: the package's Settings, Publish access, Trusted Publishers, Add a
-# publisher: GitHub Actions, this repository, workflow `publish.yml`. No token is stored here.
-# (Fallback: a granular npm token with publish rights in the NPM_TOKEN secret.)
+# publisher: GitHub Actions, this repository, workflow `publish.yml`. No token is stored here:
+# npm trusted publishing (OIDC) authenticates the run. (The first release, 0.1.2, used a
+# temporary token, because a trusted publisher can only be added to a package that exists.)
 #
 # Release: run `npm run release` locally. It lints, builds, bumps the version, updates the
 # changelog, commits, tags and pushes; the tag starts this workflow.
@@ -32,8 +33,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Release
-        run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm run release
