@@ -210,7 +210,7 @@ export const postFields: INodeProperties[] = [
         type: 'json',
         default: '{}',
         description:
-          'Per-platform options keyed by platform, e.g. {"youtube": {"title": "...", "privacy_status": "public", "made_for_kids": false}}. With a test key, {"mock": {"imitate": "x"}} checks the post against that platform\'s rules.',
+          'Per-platform options keyed by platform, e.g. {"youtube": {"title": "...", "privacy_status": "public", "made_for_kids": false}}. Posts to YouTube, TikTok, Pinterest and LinkedIn Pages wait until someone approves them in the dashboard (Approvals). With a test key, {"mock": {"imitate": "x"}} checks the post against that platform\'s rules.',
         routing: {
           send: {
             type: 'body',

@@ -39,6 +39,10 @@ n8n checks the key against `GET /v1/usage` when you save.
 - **Accounts** are picked from a list of your active connected accounts, or given as IDs.
 - **Platform Options (JSON)** carries per-platform settings, such as a YouTube title and privacy
   status. With a test key, `{"mock": {"imitate": "x"}}` checks the post against X's rules.
+- **Some platforms need approval.** As their rules require, a post to YouTube, TikTok, Pinterest or
+  a LinkedIn Page made from n8n is not sent until someone approves it in the dashboard, under
+  Approvals. That account shows `awaiting_approval` until then. Google Business Profile takes posts
+  only from the dashboard.
 - **X Thread (JSON)**, **Bluesky Thread (JSON)**, **Mastodon Thread (JSON)** and **Threads (Meta)
   Thread (JSON)** add follow-up posts on that platform, published as a reply chain under the first
   (`[{"text": "...", "media": ["MEDIA_ID"]}]`, up to 24). Each costs what a post costs there.
