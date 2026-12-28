@@ -10,11 +10,14 @@
  */
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { brand } from './brand';
+import { getAccounts } from './load-options';
 import { accountFields, accountOperations } from './resources/account';
 import { mediaFields, mediaOperations } from './resources/media';
 import { postFields, postOperations } from './resources/post';
 
 export class Stentor implements INodeType {
+  methods = { loadOptions: { getAccounts } };
+
   description: INodeTypeDescription = {
     displayName: brand.name,
     name: 'stentor',

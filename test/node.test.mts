@@ -1,7 +1,7 @@
 /* eslint-disable @n8n/community-nodes/no-restricted-imports, @n8n/community-nodes/no-restricted-globals */
 import { readFileSync } from 'node:fs';
-import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
-import { describe, expect, it } from 'vitest';
+import type { ILoadOptionsFunctions, INodeProperties, INodePropertyOptions } from 'n8n-workflow';
+import { describe, expect, it, vi } from 'vitest';
 import { StentorApi } from '../credentials/StentorApi.credentials.ts';
 import { brand } from '../nodes/Stentor/brand.ts';
 import { Stentor } from '../nodes/Stentor/Stentor.node.ts';
@@ -207,6 +207,34 @@ describe('operations', () => {
         continue: '={{ !!$response.body.next_cursor }}',
         request: { qs: { cursor: '={{ $response.body.next_cursor }}' } },
       },
+    });
+  });
+});
+
+describe('account list', () => {
+  it('loads through a method, as routed options fail when the node is an AI Agent tool', async () => {
+    expect(field('accounts', 'create').typeOptions).toEqual({ loadOptionsMethod: 'getAccounts' });
+    const request = vi.fn(async () => ({
+      data: [
+        { id: '2', platform: 'x', display_name: null, username: 'someone' },
+        { id: '1', platform: 'bluesky', display_name: 'A name', username: 'a' },
+        { id: '3', platform: 'mock', display_name: '', username: null },
+      ],
+    }));
+    const context = {
+      getCredentials: async () => ({ baseUrl: 'https://api.example.test/' }),
+      helpers: { httpRequestWithAuthentication: request },
+    } as unknown as ILoadOptionsFunctions;
+    expect(await node.methods.loadOptions.getAccounts.call(context)).toEqual([
+      { name: 'bluesky: A name', value: '1' },
+      { name: 'mock: 3', value: '3' },
+      { name: 'x: someone', value: '2' },
+    ]);
+    expect(request).toHaveBeenCalledWith('stentorApi', {
+      method: 'GET',
+      url: 'https://api.example.test/v1/accounts',
+      qs: { status: 'active', limit: 100 },
+      json: true,
     });
   });
 });

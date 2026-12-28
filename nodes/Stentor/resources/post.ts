@@ -93,30 +93,7 @@ export const postFields: INodeProperties[] = [
     default: [],
     description:
       'Connected accounts to post to, all in the same profile. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-    typeOptions: {
-      loadOptions: {
-        routing: {
-          request: {
-            method: 'GET',
-            url: '/v1/accounts',
-            qs: { status: 'active', limit: 100 },
-          },
-          output: {
-            postReceive: [
-              { type: 'rootProperty', properties: { property: 'data' } },
-              {
-                type: 'setKeyValue',
-                properties: {
-                  name: '={{$responseItem.platform}}: {{$responseItem.display_name || $responseItem.username || $responseItem.id}}',
-                  value: '={{$responseItem.id}}',
-                },
-              },
-              { type: 'sort', properties: { key: 'name' } },
-            ],
-          },
-        },
-      },
-    },
+    typeOptions: { loadOptionsMethod: 'getAccounts' },
     displayOptions: { show: forCreateAndSchedule },
     routing: {
       send: {
